@@ -1,0 +1,48 @@
+enable
+configure terminal
+hostname MLT-R
+no ip domain-lookup
+ip domain-name gazi.local
+service password-encryption
+enable secret GaziEnable26
+username admin privilege 15 secret GaziAdmin26
+banner motd #
+*** UYARI: Yetkisiz erisim yasaktir! ***
+*** Gazi Universitesi Kampus Agi - MLT-R ***
+#
+security passwords min-length 8
+login block-for 120 attempts 3 within 60
+line console 0
+ login local
+ exec-timeout 10 0
+ logging synchronous
+ exit
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 10 0
+ exit
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+interface Loopback0
+ description Router-ID
+ ip address 172.16.254.3 255.255.255.255
+ exit
+interface Serial0/1/0
+ description WAN - BSV-EDGE S0/1/1
+ ip address 172.16.255.6 255.255.255.252
+ no shutdown
+ exit
+interface Serial0/1/1
+ description Yedek WAN - GLB-R S0/1/1
+ ip address 172.16.255.10 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/0/0
+ description MLT-MLS G1/0/24
+ ip address 172.16.255.21 255.255.255.252
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

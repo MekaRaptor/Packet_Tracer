@@ -1,0 +1,60 @@
+enable
+configure terminal
+hostname BSV-EDGE
+no ip domain-lookup
+ip domain-name gazi.local
+service password-encryption
+enable secret GaziEnable26
+username admin privilege 15 secret GaziAdmin26
+banner motd #
+*** UYARI: Yetkisiz erisim yasaktir! ***
+*** Gazi Universitesi Kampus Agi - BSV-EDGE ***
+#
+security passwords min-length 8
+login block-for 120 attempts 3 within 60
+line console 0
+ login local
+ exec-timeout 10 0
+ logging synchronous
+ exit
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 10 0
+ exit
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+interface Loopback0
+ description Router-ID
+ ip address 172.16.254.1 255.255.255.255
+ exit
+interface GigabitEthernet0/0/0
+ description ISP G0/0/0 - Internet cikisi
+ ip address 198.51.100.2 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/0/1
+ description BSV-DSW1 G1/0/24
+ ip address 172.16.255.13 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/0/2
+ description BSV-DSW2 G1/0/24
+ ip address 172.16.255.17 255.255.255.252
+ no shutdown
+ exit
+interface Serial0/1/0
+ description WAN - GLB-R S0/1/0 (DCE)
+ ip address 172.16.255.1 255.255.255.252
+ clock rate 128000
+ no shutdown
+ exit
+interface Serial0/1/1
+ description WAN - MLT-R S0/1/0 (DCE)
+ ip address 172.16.255.5 255.255.255.252
+ clock rate 128000
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

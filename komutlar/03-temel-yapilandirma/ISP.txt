@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname ISP
+no ip domain-lookup
+enable secret IspEnable26
+banner motd #
+*** UYARI: Yetkisiz erisim yasaktir! ***
+*** Internet Servis Saglayici - ISP ***
+#
+interface GigabitEthernet0/0/0
+ description Musteri - Gazi BSV-EDGE
+ ip address 198.51.100.1 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/0/1
+ description Internet sunucu agi
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

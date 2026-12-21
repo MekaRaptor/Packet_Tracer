@@ -37,8 +37,8 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 | # | Adım | Durum | Belge |
 |---|---|---|---|
 | 1 | Ağ tasarımı, VLAN ve VLSM adres planı | ✅ | [01-tasarim-ve-adresleme.md](docs/01-tasarim-ve-adresleme.md) |
-| 2 | Cihazların yerleştirilmesi ve kablolama | 🔨 | [02-yerlestirme-ve-kablolama.md](docs/02-yerlestirme-ve-kablolama.md) |
-| 3 | Temel cihaz yapılandırması (hostname, parola, SSH, banner) | ⏳ | — |
+| 2 | Cihazların yerleştirilmesi ve kablolama | ✅ | [02-yerlestirme-ve-kablolama.md](docs/02-yerlestirme-ve-kablolama.md) |
+| 3 | Temel cihaz yapılandırması (hostname, parola, SSH, banner) | 🔨 | [03-temel-yapilandirma.md](docs/03-temel-yapilandirma.md) |
 | 4 | VLAN'lar, trunk'lar, VTP, native VLAN | ⏳ | — |
 | 5 | EtherChannel ve Rapid-PVST+ | ⏳ | — |
 | 6 | VLAN'lar arası yönlendirme ve HSRP | ⏳ | — |
@@ -55,6 +55,7 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 gazi-kampus-ag-projesi/
 ├── README.md
 ├── docs/           # Her adımın açıklaması ve tabloları
+├── komutlar/       # Her adımda cihazlara girilen komutlar (cihaz başına .txt)
 ├── configs/        # Her cihazın running-config çıktısı (.txt)
 ├── topology/       # Packet Tracer dosyası (.pkt)
 └── screenshots/    # Topoloji ve test ekran görüntüleri

@@ -1,0 +1,37 @@
+enable
+configure terminal
+hostname MLT-MLS
+no ip domain-lookup
+ip domain-name gazi.local
+service password-encryption
+enable secret GaziEnable26
+username admin privilege 15 secret GaziAdmin26
+banner motd #
+*** UYARI: Yetkisiz erisim yasaktir! ***
+*** Gazi Universitesi Kampus Agi - MLT-MLS ***
+#
+line console 0
+ login local
+ exec-timeout 10 0
+ logging synchronous
+ exit
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+ exit
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+interface Loopback0
+ description Router-ID
+ ip address 172.16.254.6 255.255.255.255
+ exit
+interface GigabitEthernet1/0/24
+ description MLT-R G0/0/0
+ no switchport
+ ip address 172.16.255.22 255.255.255.252
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

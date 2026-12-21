@@ -1,0 +1,27 @@
+enable
+configure terminal
+hostname BSV-DC-SW
+no ip domain-lookup
+ip domain-name gazi.local
+service password-encryption
+enable secret GaziEnable26
+username admin privilege 15 secret GaziAdmin26
+banner motd #
+*** UYARI: Yetkisiz erisim yasaktir! ***
+*** Gazi Universitesi Kampus Agi - BSV-DC-SW ***
+#
+line console 0
+ login local
+ exec-timeout 10 0
+ logging synchronous
+ exit
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+ exit
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+end
+copy running-config startup-config
+
