@@ -38,8 +38,8 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 |---|---|---|---|
 | 1 | Ağ tasarımı, VLAN ve VLSM adres planı | ✅ | [01-tasarim-ve-adresleme.md](docs/01-tasarim-ve-adresleme.md) |
 | 2 | Cihazların yerleştirilmesi ve kablolama | ✅ | [02-yerlestirme-ve-kablolama.md](docs/02-yerlestirme-ve-kablolama.md) |
-| 3 | Temel cihaz yapılandırması (hostname, parola, SSH, banner) | 🔨 | [03-temel-yapilandirma.md](docs/03-temel-yapilandirma.md) |
-| 4 | VLAN'lar, trunk'lar, VTP, native VLAN | ⏳ | — |
+| 3 | Temel cihaz yapılandırması (hostname, parola, SSH, banner) | ✅ | [03-temel-yapilandirma.md](docs/03-temel-yapilandirma.md) |
+| 4 | VLAN'lar, trunk'lar, VTP, native VLAN | 🔨 | [04-vlan-ve-trunk.md](docs/04-vlan-ve-trunk.md) |
 | 5 | EtherChannel ve Rapid-PVST+ | ⏳ | — |
 | 6 | VLAN'lar arası yönlendirme ve HSRP | ⏳ | — |
 | 7 | Çok alanlı OSPF ve WAN | ⏳ | — |

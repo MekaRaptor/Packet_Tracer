@@ -1,0 +1,108 @@
+enable
+configure terminal
+vtp domain GAZI-BSV
+vtp password GaziVtp26
+vtp version 2
+vtp mode server
+vlan 10
+ name IDARI
+ exit
+vlan 20
+ name AKADEMIK
+ exit
+vlan 30
+ name OGRENCI
+ exit
+vlan 50
+ name MISAFIR
+ exit
+vlan 60
+ name SUNUCU
+ exit
+vlan 99
+ name YONETIM
+ exit
+vlan 998
+ name KULLANILMAYAN
+ exit
+vlan 999
+ name NATIVE
+ exit
+interface GigabitEthernet1/0/1
+ description BSV-DSW2 G1/0/1 (Po1 uyesi)
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/2
+ description BSV-DSW2 G1/0/2 (Po1 uyesi)
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/3
+ description BSV-ASW1 Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/4
+ description BSV-ASW2 Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/5
+ description BSV-ASW3 Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/6
+ description BSV-ASW4 Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet1/0/7
+ description BSV-DC-SW Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface range GigabitEthernet1/0/8 - 23
+ description KULLANILMIYOR
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+interface range GigabitEthernet1/1/1 - 4
+ description KULLANILMIYOR
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+end
+copy running-config startup-config
+

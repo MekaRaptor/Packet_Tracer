@@ -1,0 +1,43 @@
+enable
+configure terminal
+vtp domain GAZI-BSV
+vtp password GaziVtp26
+vtp version 2
+vtp mode client
+interface GigabitEthernet0/1
+ description Uplink BSV-DSW1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface GigabitEthernet0/2
+ description Uplink BSV-DSW2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface range FastEthernet0/1 - 4
+ description OGRENCI PC
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+ exit
+interface range FastEthernet0/5 - 24
+ description KULLANILMIYOR
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+interface vlan 99
+ description Yonetim
+ ip address 172.16.4.166 255.255.255.224
+ no shutdown
+ exit
+ip default-gateway 172.16.4.161
+end
+copy running-config startup-config
+

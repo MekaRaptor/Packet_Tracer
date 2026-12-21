@@ -1,0 +1,72 @@
+enable
+configure terminal
+vtp domain GAZI-GLB
+vtp password GaziVtp26
+vtp version 2
+vtp mode server
+vlan 10
+ name IDARI
+ exit
+vlan 20
+ name AKADEMIK
+ exit
+vlan 30
+ name OGRENCI
+ exit
+vlan 50
+ name MISAFIR
+ exit
+vlan 99
+ name YONETIM
+ exit
+vlan 998
+ name KULLANILMAYAN
+ exit
+vlan 999
+ name NATIVE
+ exit
+interface GigabitEthernet0/1
+ description GLB-R G0/0/0 (router-on-a-stick)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface FastEthernet0/1
+ description GLB-ASW1 Gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface FastEthernet0/2
+ description GLB-ASW2 Gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,99,999
+ switchport nonegotiate
+ no shutdown
+ exit
+interface range FastEthernet0/3 - 24
+ description KULLANILMIYOR
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+interface range GigabitEthernet0/2
+ description KULLANILMIYOR
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+interface vlan 99
+ description Yonetim
+ ip address 172.16.17.226 255.255.255.240
+ no shutdown
+ exit
+ip default-gateway 172.16.17.225
+end
+copy running-config startup-config
+
