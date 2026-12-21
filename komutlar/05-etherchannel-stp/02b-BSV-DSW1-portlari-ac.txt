@@ -1,0 +1,8 @@
+enable
+configure terminal
+interface range GigabitEthernet1/0/1 - 2
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

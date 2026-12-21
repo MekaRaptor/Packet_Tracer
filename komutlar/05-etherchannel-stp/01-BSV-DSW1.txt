@@ -1,0 +1,26 @@
+enable
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,30,50,99,999 priority 4096
+spanning-tree vlan 20,60 priority 8192
+interface range GigabitEthernet1/0/1 - 2
+ shutdown
+ no switchport nonegotiate
+ exit
+interface Port-channel1
+ description EtherChannel (LACP) - BSV-DSW2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ exit
+interface range GigabitEthernet1/0/1 - 2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,60,99,999
+ channel-group 1 mode active
+ exit
+end
+copy running-config startup-config
+

@@ -1,0 +1,7 @@
+enable
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,99,999 priority 4096
+end
+copy running-config startup-config
+
