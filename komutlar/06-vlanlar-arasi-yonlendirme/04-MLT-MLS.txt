@@ -1,0 +1,41 @@
+enable
+configure terminal
+ip routing
+interface vlan 10
+ description IDARI - ag gecidi
+ ip address 172.16.36.1 255.255.255.224
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 20
+ description AKADEMIK - ag gecidi
+ ip address 172.16.35.1 255.255.255.128
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 30
+ description OGRENCI - ag gecidi
+ ip address 172.16.34.1 255.255.255.0
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 40
+ description LAB - ag gecidi
+ ip address 172.16.32.1 255.255.254.0
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 50
+ description MISAFIR - ag gecidi
+ ip address 172.16.35.129 255.255.255.128
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 99
+ description YONETIM - ag gecidi
+ ip address 172.16.36.33 255.255.255.240
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

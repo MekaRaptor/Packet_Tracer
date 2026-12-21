@@ -40,8 +40,8 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 | 2 | Cihazların yerleştirilmesi ve kablolama | ✅ | [02-yerlestirme-ve-kablolama.md](docs/02-yerlestirme-ve-kablolama.md) |
 | 3 | Temel cihaz yapılandırması (hostname, parola, SSH, banner) | ✅ | [03-temel-yapilandirma.md](docs/03-temel-yapilandirma.md) |
 | 4 | VLAN'lar, trunk'lar, VTP, native VLAN | ✅ | [04-vlan-ve-trunk.md](docs/04-vlan-ve-trunk.md) |
-| 5 | EtherChannel ve Rapid-PVST+ | 🔨 | [05-etherchannel-ve-stp.md](docs/05-etherchannel-ve-stp.md) |
-| 6 | VLAN'lar arası yönlendirme ve HSRP | ⏳ | — |
+| 5 | EtherChannel ve Rapid-PVST+ | ✅ | [05-etherchannel-ve-stp.md](docs/05-etherchannel-ve-stp.md) |
+| 6 | VLAN'lar arası yönlendirme ve HSRP | 🔨 | [06-vlanlar-arasi-yonlendirme-ve-hsrp.md](docs/06-vlanlar-arasi-yonlendirme-ve-hsrp.md) |
 | 7 | Çok alanlı OSPF ve WAN | ⏳ | — |
 | 8 | Sunucular ve merkezi DHCP (relay) | ⏳ | — |
 | 9 | NAT/PAT ve internet çıkışı | ⏳ | — |

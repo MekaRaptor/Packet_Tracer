@@ -1,0 +1,41 @@
+enable
+configure terminal
+interface GigabitEthernet0/0/0
+ no shutdown
+ exit
+interface GigabitEthernet0/0/0.10
+ description IDARI - ag gecidi
+ encapsulation dot1Q 10
+ ip address 172.16.17.193 255.255.255.224
+ ip helper-address 172.16.4.132
+ exit
+interface GigabitEthernet0/0/0.20
+ description AKADEMIK - ag gecidi
+ encapsulation dot1Q 20
+ ip address 172.16.17.129 255.255.255.192
+ ip helper-address 172.16.4.132
+ exit
+interface GigabitEthernet0/0/0.30
+ description OGRENCI - ag gecidi
+ encapsulation dot1Q 30
+ ip address 172.16.16.1 255.255.255.0
+ ip helper-address 172.16.4.132
+ exit
+interface GigabitEthernet0/0/0.50
+ description MISAFIR - ag gecidi
+ encapsulation dot1Q 50
+ ip address 172.16.17.1 255.255.255.128
+ ip helper-address 172.16.4.132
+ exit
+interface GigabitEthernet0/0/0.99
+ description YONETIM - ag gecidi
+ encapsulation dot1Q 99
+ ip address 172.16.17.225 255.255.255.240
+ exit
+interface GigabitEthernet0/0/0.999
+ description NATIVE VLAN (IP yok)
+ encapsulation dot1Q 999 native
+ exit
+end
+copy running-config startup-config
+

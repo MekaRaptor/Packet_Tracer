@@ -1,0 +1,64 @@
+enable
+configure terminal
+ip routing
+interface vlan 10
+ description IDARI - ag gecidi (HSRP aktif)
+ ip address 172.16.4.2 255.255.255.128
+ standby version 2
+ standby 10 ip 172.16.4.1
+ standby 10 priority 110
+ standby 10 preempt
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 20
+ description AKADEMIK - ag gecidi (HSRP yedek)
+ ip address 172.16.2.2 255.255.255.0
+ standby version 2
+ standby 20 ip 172.16.2.1
+ standby 20 priority 100
+ standby 20 preempt
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 30
+ description OGRENCI - ag gecidi (HSRP aktif)
+ ip address 172.16.0.2 255.255.254.0
+ standby version 2
+ standby 30 ip 172.16.0.1
+ standby 30 priority 110
+ standby 30 preempt
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 50
+ description MISAFIR - ag gecidi (HSRP aktif)
+ ip address 172.16.3.2 255.255.255.0
+ standby version 2
+ standby 50 ip 172.16.3.1
+ standby 50 priority 110
+ standby 50 preempt
+ ip helper-address 172.16.4.132
+ no shutdown
+ exit
+interface vlan 60
+ description SUNUCU - ag gecidi (HSRP yedek)
+ ip address 172.16.4.130 255.255.255.224
+ standby version 2
+ standby 60 ip 172.16.4.129
+ standby 60 priority 100
+ standby 60 preempt
+ no shutdown
+ exit
+interface vlan 99
+ description YONETIM - ag gecidi (HSRP aktif)
+ ip address 172.16.4.162 255.255.255.224
+ standby version 2
+ standby 99 ip 172.16.4.161
+ standby 99 priority 110
+ standby 99 preempt
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

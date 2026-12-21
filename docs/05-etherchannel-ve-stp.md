@@ -228,6 +228,8 @@ end
 
 **Sonuç:** `Po1(SU) LACP Gig1/0/1(P) Gig1/0/2(P)`.
 
+**Ek sorun — STP'nin kanalı görmemesi:** Kanal kurulduktan sonra BSV-DSW2 VLAN 10'un köküne hâlâ bir erişim switch'i üzerinden (Gi1/0/4, maliyet 8) gidiyor, Po1 ise `Desg` görünüyordu. `show interfaces trunk` Po1'in düzgün bir trunk olduğunu gösterdi. Yani yapılandırma doğruydu, Packet Tracer'ın STP'si kanal birkaç kez silinip yeniden kurulduğu için eski durumda takılı kalmıştı. Dosya kaydedilip yeniden açılınca bütün cihazlar yeniden başladı ve STP sıfırdan hesaplandı. Sonuç: DSW2'nin kök portu **Po1**, maliyet **3** (2 Gbps'lik kanal).
+
 **Çıkarılan ders:** EtherChannel'da kanal arayüzü her zaman açıkça yapılandırılmalı ve iki uç portlar kapalıyken hazırlanmalıdır.
 
 ---
