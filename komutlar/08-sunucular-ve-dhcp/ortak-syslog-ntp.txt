@@ -1,0 +1,9 @@
+enable
+configure terminal
+service timestamps log datetime msec
+clock timezone TRT 3
+ntp server 172.16.4.137
+logging host 172.16.4.137
+end
+copy running-config startup-config
+

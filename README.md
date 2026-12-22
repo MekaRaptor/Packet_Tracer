@@ -42,8 +42,8 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 | 4 | VLAN'lar, trunk'lar, VTP, native VLAN | ✅ | [04-vlan-ve-trunk.md](docs/04-vlan-ve-trunk.md) |
 | 5 | EtherChannel ve Rapid-PVST+ | ✅ | [05-etherchannel-ve-stp.md](docs/05-etherchannel-ve-stp.md) |
 | 6 | VLAN'lar arası yönlendirme ve HSRP | ✅ | [06-vlanlar-arasi-yonlendirme-ve-hsrp.md](docs/06-vlanlar-arasi-yonlendirme-ve-hsrp.md) |
-| 7 | Çok alanlı OSPF ve WAN | 🔨 | [07-ospf.md](docs/07-ospf.md) |
-| 8 | Sunucular ve merkezi DHCP (relay) | ⏳ | — |
+| 7 | Çok alanlı OSPF ve WAN | ✅ | [07-ospf.md](docs/07-ospf.md) |
+| 8 | Sunucular ve merkezi DHCP (relay) | ✅ | [08-sunucular-ve-dhcp.md](docs/08-sunucular-ve-dhcp.md) |
 | 9 | NAT/PAT ve internet çıkışı | ⏳ | — |
 | 10 | Güvenlik: ACL, port security, DHCP snooping, AAA | ⏳ | — |
 | 11 | Kablosuz ağlar | ⏳ | — |

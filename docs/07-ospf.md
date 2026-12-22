@@ -50,7 +50,7 @@ RIP, 1,5 Mbps'lik bir seri hattı da 10 Gbps'lik bir fiber hattı da "1 atlama" 
 - **ABR (Area Border Router):** İki alana birden üye olan router. Projede GLB-R ve MLT-R.
 - **Rota özetleme:** ABR'ler kendi alanlarındaki bütün ağları **tek satırla** omurgaya duyurur:
   - GLB-R: 5 Gölbaşı ağı → `172.16.16.0/20`
-  - MLT-R: 6 Maltepe ağı + bağlantı ağı → `172.16.32.0/20`
+  - MLT-R: 6 Maltepe ağı → `172.16.32.0/20`. (MLT-R ↔ MLT-MLS bağlantı ağı 172.16.255.20/30 ve MLT-MLS'nin loopback'i bu bloğun dışında olduğu için ayrıca `O IA` olarak görünür.)
 
   Adım 1'de her yerleşkeye bir /20 blok vermemizin nedeni tam olarak buydu. Beşevler'deki bir router'ın yönlendirme tablosunda Gölbaşı için 5 satır yerine **1 satır** bulunur. Ayrıca Gölbaşı'ndaki bir VLAN çöküp geri gelse bile özet değişmediği için omurgadaki router'lar yeniden hesaplama yapmaz.
 
