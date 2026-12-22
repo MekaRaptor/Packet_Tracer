@@ -1,0 +1,27 @@
+enable
+configure terminal
+interface Serial0/1/0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 GaziOspf26
+ exit
+interface Serial0/1/1
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 GaziOspf26
+ exit
+router ospf 1
+ router-id 172.16.254.2
+ auto-cost reference-bandwidth 10000
+ network 172.16.254.2 0.0.0.0 area 0
+ network 172.16.255.0 0.0.0.3 area 0
+ network 172.16.255.8 0.0.0.3 area 0
+ network 172.16.16.0 0.0.15.255 area 1
+ passive-interface GigabitEthernet0/0/0.10
+ passive-interface GigabitEthernet0/0/0.20
+ passive-interface GigabitEthernet0/0/0.30
+ passive-interface GigabitEthernet0/0/0.50
+ passive-interface GigabitEthernet0/0/0.99
+ area 1 range 172.16.16.0 255.255.240.0
+ exit
+end
+copy running-config startup-config
+

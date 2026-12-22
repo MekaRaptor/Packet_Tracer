@@ -161,19 +161,28 @@ ssh -l admin 172.16.4.162
 
 ## 6.5 HSRP arıza testi
 
-1. **BSV-OGRENCI-PC1 → Command Prompt:** `ping -t 172.16.4.170`
+1. **BSV-OGRENCI-PC1 → Command Prompt:** `ping -t 172.16.4.170` (ADMIN-PC, VLAN 99)
 2. **BSV-DSW1'de** VLAN 30'un ağ geçidini kapat:
    ```
    configure terminal
    interface vlan 30
     shutdown
    ```
-3. PC'de birkaç "Request timed out" sonrası ping **devam etmeli**.
-4. **BSV-DSW2'de** `show standby brief` → Vl30 artık **Active**.
-5. BSV-DSW1'de geri aç: `no shutdown`, `end`. Birkaç saniye sonra `preempt` sayesinde DSW1 Active rolünü **geri alır**.
-6. PC'de ping'i **Ctrl+C** ile durdur.
+3. **BSV-DSW2'de** `show standby brief` → Vl30 artık **Active**.
+4. BSV-DSW1'de geri aç: `no shutdown`, `end`. `preempt` sayesinde DSW1 Active rolünü **geri alır**.
 
-PC'nin ağ geçidi ayarı hiç değişmedi. Arızayı fark etmedi bile.
+### Gözlenen sonuç (OSPF'ten önce)
+
+HSRP doğru çalıştı: DSW2 sanal ağ geçidini (172.16.0.1) devraldı. Buna rağmen ping, DSW1'in arayüzü geri açılana kadar **kesildi**. Nedeni **asimetrik yol**:
+
+| Yön | Yol | Durum |
+|---|---|---|
+| Gidiş (VLAN 30 → VLAN 99) | Öğrenci PC → **DSW2** (yeni Active) → ADMIN-PC | ✅ |
+| Dönüş (VLAN 99 → VLAN 30) | ADMIN-PC → kendi ağ geçidi **DSW1** (VLAN 99'un Active'i) → VLAN 30'a… | ❌ DSW1'in VLAN 30 arayüzü kapalı |
+
+DSW1, cevabı VLAN 30'a iletemedi ve VLAN 30'a DSW2 üzerinden ulaşılabileceğini de bilmiyordu, çünkü aralarında henüz bir **yönlendirme protokolü** yoktu.
+
+**Çıkarılan ders:** Yedekli ağ geçidi (HSRP) tek başına yetmez; ağ geçitlerinin arıza durumunda birbirine alternatif yol gösterebilmesi için dinamik yönlendirme (OSPF) gerekir. Test **Adım 7'den sonra tekrarlanır** ve kesintinin birkaç pakete indiği gösterilir.
 
 ---
 
@@ -194,7 +203,7 @@ PC'nin ağ geçidi ayarı hiç değişmedi. Arızayı fark etmedi bile.
 - [ ] Bütün SVI'lar ve alt arayüzler up/up
 - [ ] GLB-DSW'de native VLAN uyumsuzluğu mesajları kesildi
 - [ ] Üç yerleşkede VLAN'lar arası ping başarılı
-- [ ] HSRP arıza testi başarılı
+- [ ] HSRP arıza testi yapıldı (tam başarı Adım 7'den sonra beklenir)
 - [ ] Packet Tracer kaydedildi, commit atıldı
 
 ---

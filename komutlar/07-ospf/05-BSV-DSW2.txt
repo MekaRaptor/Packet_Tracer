@@ -1,0 +1,18 @@
+enable
+configure terminal
+router ospf 1
+ router-id 172.16.254.5
+ auto-cost reference-bandwidth 10000
+ network 172.16.254.5 0.0.0.0 area 0
+ network 172.16.255.16 0.0.0.3 area 0
+ network 172.16.0.0 0.0.7.255 area 0
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan50
+ passive-interface Vlan60
+ passive-interface Vlan99
+ exit
+end
+copy running-config startup-config
+
