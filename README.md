@@ -44,7 +44,7 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 | 6 | VLAN'lar arası yönlendirme ve HSRP | ✅ | [06-vlanlar-arasi-yonlendirme-ve-hsrp.md](docs/06-vlanlar-arasi-yonlendirme-ve-hsrp.md) |
 | 7 | Çok alanlı OSPF ve WAN | ✅ | [07-ospf.md](docs/07-ospf.md) |
 | 8 | Sunucular ve merkezi DHCP (relay) | ✅ | [08-sunucular-ve-dhcp.md](docs/08-sunucular-ve-dhcp.md) |
-| 9 | NAT/PAT ve internet çıkışı | ⏳ | — |
+| 9 | NAT/PAT ve internet çıkışı | ✅ | [09-nat.md](docs/09-nat.md) |
 | 10 | Güvenlik: ACL, port security, DHCP snooping, AAA | ⏳ | — |
 | 11 | Kablosuz ağlar | ⏳ | — |
 | 12 | Testler ve sonuç raporu | ⏳ | — |

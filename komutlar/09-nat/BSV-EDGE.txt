@@ -1,0 +1,26 @@
+enable
+configure terminal
+ip access-list standard NAT-IC-AGLAR
+ remark Internete cikabilecek kurum ici aglar
+ permit 172.16.0.0 0.0.255.255
+ exit
+interface GigabitEthernet0/0/0
+ ip nat outside
+ exit
+interface GigabitEthernet0/0/1
+ ip nat inside
+ exit
+interface GigabitEthernet0/0/2
+ ip nat inside
+ exit
+interface Serial0/1/0
+ ip nat inside
+ exit
+interface Serial0/1/1
+ ip nat inside
+ exit
+ip nat inside source list NAT-IC-AGLAR interface GigabitEthernet0/0/0 overload
+ip nat inside source static tcp 172.16.4.134 80 198.51.100.2 80
+end
+copy running-config startup-config
+
