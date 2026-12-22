@@ -1,0 +1,14 @@
+enable
+configure terminal
+ip dhcp snooping
+ip dhcp snooping vlan 50
+no ip dhcp snooping information option
+interface range GigabitEthernet0/1 - 2
+ ip dhcp snooping trust
+ exit
+interface FastEthernet0/1
+ ip dhcp snooping limit rate 10
+ exit
+end
+copy running-config startup-config
+

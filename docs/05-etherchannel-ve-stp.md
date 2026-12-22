@@ -1,7 +1,7 @@
 # Adım 5 — EtherChannel ve Rapid-PVST+
 
 Bu adımda:
-- BSV-DSW1 ile BSV-DSW2 arasındaki iki kablo **LACP EtherChannel** ile tek mantıksal bağlantıya (`Port-channel1`) dönüştürülür,
+- BSV-DSW1 ile BSV-DSW2 arasındaki iki kablo **EtherChannel** ile tek mantıksal bağlantıya (`Port-channel1`) dönüştürülür (önce LACP ile kuruldu, Packet Tracer'daki kararsızlık nedeniyle **statik moda** alındı — bkz. 5.5),
 - bütün switch'lerde STP **Rapid-PVST+**'ya geçirilir,
 - **kök köprüler elle seçilir** ve Beşevler'de VLAN'lar iki dağıtım switch'ine paylaştırılır (yük dengeleme),
 - uç cihaz portlarına **PortFast** ve **BPDU Guard** eklenir.
@@ -53,9 +53,9 @@ DSW1–DSW2 arasında iki kablo var. EtherChannel olmadan STP bu ikisini döngü
 
 | Protokol / Mod | Açıklama |
 |---|---|
-| **LACP (802.3ad)** — `active` / `passive` | Açık standart. `active` pazarlık başlatır. **Projede: iki uçta `active`** |
+| **LACP (802.3ad)** — `active` / `passive` | Açık standart. `active` pazarlık başlatır. İlk kurulumda kullanıldı |
 | PAgP — `desirable` / `auto` | Cisco'ya özel |
-| `on` | Pazarlık yok. Yanlış yapılandırmada döngüye yol açabilir |
+| `on` (statik) | Pazarlık yok. Yanlış yapılandırmada döngüye yol açabilir. **Projede: iki uçta `on`** (bkz. 5.5) |
 
 **Kural:** Kanal üyesi portların hızı, dupleksi, modu (trunk/access), native VLAN'ı ve izin verilen VLAN listesi **birebir aynı** olmalıdır. Bu yüzden komut dosyası önce üye portları kapatır, kanalı kurar, `Port-channel1` arayüzünü yapılandırır, sonra portları açar.
 
@@ -102,8 +102,10 @@ Beklenen:
 ```
 Group  Port-channel  Protocol    Ports
 ------+-------------+-----------+----------------------------------------------
-1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P)
+1      Po1(SU)           -      Gig1/0/1(P) Gig1/0/2(P)
 ```
+
+*Protocol* sütunundaki `-`, statik kanalda pazarlık protokolü olmadığını gösterir.
 
 | İşaret | Anlamı |
 |---|---|
@@ -231,6 +233,22 @@ end
 **Ek sorun — STP'nin kanalı görmemesi:** Kanal kurulduktan sonra BSV-DSW2 VLAN 10'un köküne hâlâ bir erişim switch'i üzerinden (Gi1/0/4, maliyet 8) gidiyor, Po1 ise `Desg` görünüyordu. `show interfaces trunk` Po1'in düzgün bir trunk olduğunu gösterdi. Yani yapılandırma doğruydu, Packet Tracer'ın STP'si kanal birkaç kez silinip yeniden kurulduğu için eski durumda takılı kalmıştı. Dosya kaydedilip yeniden açılınca bütün cihazlar yeniden başladı ve STP sıfırdan hesaplandı. Sonuç: DSW2'nin kök portu **Po1**, maliyet **3** (2 Gbps'lik kanal).
 
 **Çıkarılan ders:** EtherChannel'da kanal arayüzü her zaman açıkça yapılandırılmalı ve iki uç portlar kapalıyken hazırlanmalıdır.
+
+**Ek sorun 2 — Dosya yeniden açılınca LACP'nin bozulması (Adım 10 sırasında fark edildi):** Packet Tracer dosyası bir sonraki oturumda yeniden açıldığında:
+- ADMIN-PC, VLAN 20'deki cihazlara (akademik PC'ler, yazıcı) ulaşamadı; ağ geçidine ise ulaşabiliyordu.
+- `show etherchannel summary`: `Po1(SU) LACP Gig1/0/1(I) Gig1/0/2(P)` → bir kablo kanala dahil, diğeri **bağımsız port (I)** olarak çalışıyordu.
+- Po1 birkaç saniyede bir düşüp kalkıyor, HSRP VLAN 50'de roller değişiyor, Packet Tracer belirgin şekilde yavaşlıyordu.
+
+**Teşhis:** Kanalın bir üyesi kanaldan kopup ayrı port olarak çalışınca DSW1–DSW2 arasında kararsız bir Katman 2 yapısı oluştu. Po1'in sürekli düşüp kalkması STP'nin durmadan yeniden hesaplama yapmasına, MAC tablolarının bozulmasına ve yayın trafiğinin artmasına yol açtı (Packet Tracer'ın yavaşlaması bunun belirtisiydi). Kök neden, LACP pazarlığının Packet Tracer'da dosya yeniden yüklendiğinde kararsız çalışmasıydı.
+
+**Çözüm:**
+1. İki tarafta üye portlar kapatıldı → kararsızlık hemen durdu (trafik erişim switch'leri üzerinden dolaşmaya devam etti; yedekli tasarım sayesinde kesinti olmadı).
+2. Üyeler kanaldan çıkarılıp `channel-group 1 mode on` ile **statik** kanala eklendi; Port-channel1 yeniden açıkça yapılandırıldı.
+3. Portlar açıldı. Sonuç: `Po1(SU) - Gig1/0/1(P) Gig1/0/2(P)`, VLAN 20'ye ping %100.
+
+**Not:** Packet Tracer, mod değiştirildikten sonra bir süre *Protocol* sütununda hâlâ `LACP` gösterdi; `show running-config` ise iki tarafta `mode on` olduğunu doğruladı. Gösterim, dosya yeniden açıldıktan sonra `-` olarak güncellendi.
+
+**Çıkarılan ders:** Gerçek ağlarda LACP, yanlış yapılandırmayı algılayıp döngüyü önlediği için statik moddan **daha güvenlidir** ve tercih edilir. Bu projede statik moda geçilmesinin tek nedeni Packet Tracer'daki LACP kararsızlığıdır.
 
 ---
 

@@ -1,0 +1,38 @@
+enable
+configure terminal
+ip access-list extended MISAFIR-KISITLA
+ remark DHCP isteklerine izin ver
+ permit udp any any eq bootps
+ remark DNS sunucusuna izin ver
+ permit udp any host 172.16.4.133 eq domain
+ remark Kurumun web sitesine izin ver
+ permit tcp any host 172.16.4.134 eq www
+ remark Kurum ici diger butun aglar yasak
+ deny ip any 172.16.0.0 0.0.255.255
+ remark Internete izin ver
+ permit ip any any
+ exit
+ip access-list extended OGRENCI-KISITLA
+ remark Idari aglara erisim yasak
+ deny ip any 172.16.4.0 0.0.0.127
+ deny ip any 172.16.17.192 0.0.0.31
+ deny ip any 172.16.36.0 0.0.0.31
+ remark Yonetim aglarina erisim yasak
+ deny ip any 172.16.4.160 0.0.0.31
+ deny ip any 172.16.17.224 0.0.0.15
+ deny ip any 172.16.36.32 0.0.0.15
+ remark Diger her seye izin ver
+ permit ip any any
+ exit
+interface Vlan50
+ ip access-group MISAFIR-KISITLA in
+ exit
+interface Vlan30
+ ip access-group OGRENCI-KISITLA in
+ exit
+interface Vlan40
+ ip access-group OGRENCI-KISITLA in
+ exit
+end
+copy running-config startup-config
+

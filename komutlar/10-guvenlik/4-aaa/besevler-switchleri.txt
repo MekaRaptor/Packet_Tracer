@@ -1,0 +1,8 @@
+enable
+configure terminal
+aaa new-model
+radius-server host 172.16.4.138 key GaziRadius26
+aaa authentication login default group radius local
+end
+copy running-config startup-config
+

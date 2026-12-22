@@ -1,0 +1,11 @@
+enable
+configure terminal
+interface range FastEthernet0/1 - 7
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ exit
+end
+copy running-config startup-config
+

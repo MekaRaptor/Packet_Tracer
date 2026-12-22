@@ -8,7 +8,7 @@ interface range GigabitEthernet1/0/1 - 2
  no switchport nonegotiate
  exit
 interface Port-channel1
- description EtherChannel (LACP) - BSV-DSW1
+ description EtherChannel (statik) - BSV-DSW1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk native vlan 999
@@ -19,7 +19,7 @@ interface range GigabitEthernet1/0/1 - 2
  switchport mode trunk
  switchport trunk native vlan 999
  switchport trunk allowed vlan 10,20,30,50,60,99,999
- channel-group 1 mode active
+ channel-group 1 mode on
  no shutdown
  exit
 end

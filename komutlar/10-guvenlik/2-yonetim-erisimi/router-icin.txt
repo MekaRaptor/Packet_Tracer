@@ -1,0 +1,12 @@
+enable
+configure terminal
+ip access-list standard YONETIM-ERISIM
+ remark Sadece ADMIN-PC uzaktan yonetebilir
+ permit host 172.16.4.170
+ exit
+line vty 0 4
+ access-class YONETIM-ERISIM in
+ exit
+end
+copy running-config startup-config
+
