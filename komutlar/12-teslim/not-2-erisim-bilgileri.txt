@@ -1,0 +1,8 @@
+ERISIM BILGILERI (laboratuvar)
+Ag cihazlari (konsol / SSH):  admin / GaziAdmin26
+enable:                       GaziEnable26
+ISP enable:                   IspEnable26
+SSH yalnizca ADMIN-PC'den (172.16.4.170) yapilabilir.
+Misafir Wi-Fi (WPA2-PSK):     GaziMisafir26
+E-posta: ogrenci1 / Ogrenci26, akademik1 / Akademik26 (@gazi.edu)
+FTP: personel / Personel26

@@ -1,0 +1,14 @@
+GAZI UNIVERSITESI COK YERLESKELI KURUMSAL AG PROJESI
+Acik Sistem Mimarisi ve Kurumsal Bilgisayar Aglari - Donem Projesi
+Hazirlayan: Alper AGIRMAN  |  Cisco Packet Tracer 9.0.1
+
+3 yerleske (Besevler / Golbasi / Maltepe), 67 cihaz
+- 172.16.0.0/16 VLSM adres plani (yerleske basina /20)
+- VLAN, VTP, 802.1Q trunk, native VLAN 999
+- EtherChannel, Rapid-PVST+ (yuk dengeleme), PortFast, BPDU Guard
+- VLAN'lar arasi yonlendirme: L3 switch (SVI), router-on-a-stick, HSRP
+- Cok alanli OSPF (Alan 0/1/2), rota ozetleme, MD5 kimlik dogrulama
+- Merkezi DHCP (relay), DNS, Web, E-posta, FTP, Syslog, NTP, AAA sunucusu
+- NAT/PAT ile internet cikisi + web sunucusu yayini (statik PAT)
+- ACL (misafir ve ogrenci kisitlamalari), VTY ACL, port security, DHCP snooping
+- WPA2 misafir kablosuz aglari

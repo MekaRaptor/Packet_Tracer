@@ -1,0 +1,11 @@
+TEST SENARYOLARI
+1) Yerleskeler arasi: ADMIN-PC > tracert 172.16.32.1  (Maltepe LAB ag gecidi)
+2) Merkezi DHCP: GLB-OGRENCI-PC1 > IP Configuration > Static, sonra DHCP
+3) Web: herhangi bir PC > Web Browser > http://www.gazi.local
+4) Internet (NAT): herhangi bir PC > http://www.internet.com
+5) Disaridan web (statik PAT): INTERNET-SRV > http://198.51.100.2
+6) Uzaktan yonetim: ADMIN-PC > ssh -l admin 172.16.17.227
+7) Ogrenci kisitlamasi: BSV-OGRENCI-PC1 > ping 172.16.4.10 (idari yazici - engellenir)
+8) Misafir kisitlamasi: BSV-MISAFIR-LAPTOP1 > ping 172.16.4.10 (engellenir)
+9) Yedek WAN: GLB-IDARI-PC1 > ping -t 172.16.4.134, BSV-EDGE > int s0/1/0 > shutdown  (ping devam eder)
+10) HSRP: BSV-OGRENCI-PC1 > ping -t 172.16.4.134, BSV-DSW1 > int vlan 30 > shutdown  (ping devam eder)

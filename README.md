@@ -6,6 +6,8 @@
 
 Üç yerleşkeyi (Beşevler, Gölbaşı, Maltepe) birbirine ve internete bağlayan, **hiyerarşik, yedekli ve güvenli** bir kurumsal ağın Packet Tracer simülasyonu.
 
+**Durum:** ✅ Tamamlandı — 12 adımın hepsi uygulandı; teslim öncesi sıfırdan açılış testinde 10/10 test senaryosu başarılı. Test özeti ve karşılaşılan sorunlar: [docs/12-test-ve-teslim.md](docs/12-test-ve-teslim.md)
+
 ## Öne çıkan özellikler
 
 - 67 cihaz: 4 yönlendirici, 14 switch (3'ü Katman 3), 3 kablosuz erişim noktası, 8 sunucu, 38 uç cihaz
@@ -46,8 +48,8 @@ Ayrıntılı topoloji ve bütün adres tabloları: [docs/01-tasarim-ve-adresleme
 | 8 | Sunucular ve merkezi DHCP (relay) | ✅ | [08-sunucular-ve-dhcp.md](docs/08-sunucular-ve-dhcp.md) |
 | 9 | NAT/PAT ve internet çıkışı | ✅ | [09-nat.md](docs/09-nat.md) |
 | 10 | Güvenlik: ACL, port security, DHCP snooping, AAA | ✅ | [10-guvenlik.md](docs/10-guvenlik.md) |
-| 11 | Kablosuz ağlar | ⏳ | — |
-| 12 | Testler ve sonuç raporu | ⏳ | — |
+| 11 | Kablosuz ağlar | ✅ | [11-kablosuz.md](docs/11-kablosuz.md) |
+| 12 | Testler ve sonuç raporu | ✅ | [12-test-ve-teslim.md](docs/12-test-ve-teslim.md) |
 
 ## Depo yapısı
 
