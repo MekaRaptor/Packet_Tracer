@@ -7,7 +7,7 @@ Ağ tamamen çalışıyor. Ama şu an **herkes her yere** erişebiliyor: misafir
 | 1 | **ACL'ler** | Misafirlerin kurum ağlarına, öğrencilerin idari/yönetim ağlarına erişmesini | BSV-DSW1/2, GLB-R, MLT-MLS |
 | 2 | **Yönetim erişimi kısıtlama** | ADMIN-PC dışındaki cihazlardan SSH ile ağ cihazlarına bağlanılmasını | 17 cihaz |
 | 3 | **Port security + DHCP snooping** | İzinsiz cihaz takılmasını, sahte DHCP sunucusunu | 10 erişim switch'i |
-| 4 | **AAA (RADIUS)** | Her cihazda ayrı yerel parola tutulmasını; merkezi kimlik doğrulama | Beşevler'deki 7 switch |
+| 4 | **AAA (RADIUS)** | Her cihazda ayrı yerel parola tutulmasını; merkezi kimlik doğrulama | AAA-SRV + BSV-DSW1 (Packet Tracer sınırlamaları belgelendi) |
 
 Komutlar: [`komutlar/10-guvenlik/`](../komutlar/10-guvenlik/) — dört alt klasör, bölüm sırasıyla.
 
@@ -191,58 +191,57 @@ show ip dhcp snooping
 
 Şu an her cihazda ayrı bir yerel kullanıcı (`admin`) var. 17 cihazda bir parolayı değiştirmek 17 ayrı işlem demek; işten ayrılan bir yöneticinin hesabını kapatmak için de 17 cihaza girmek gerekir. **AAA**, kimlik doğrulamayı **merkezi bir sunucuya** taşır:
 
-| A | Anlamı | Projede |
-|---|---|---|
-| **Authentication** | Kimsin? (kimlik doğrulama) | ✅ RADIUS |
-| Authorization | Ne yapabilirsin? (yetkilendirme) | — |
-| Accounting | Ne yaptın? (kayıt tutma) | — |
+| A | Anlamı |
+|---|---|
+| **Authentication** | Kimsin? (kimlik doğrulama) |
+| Authorization | Ne yapabilirsin? (yetkilendirme) |
+| Accounting | Ne yaptın? (kayıt tutma) |
 
-**RADIUS** açık standart bir AAA protokolüdür. Cisco'nun kendi protokolü TACACS+, komut bazlı yetkilendirmede daha yeteneklidir.
+**RADIUS** açık standart bir AAA protokolüdür; Cisco'nun kendi protokolü TACACS+ komut bazlı yetkilendirmede daha yeteneklidir. Hedeflenen yapı:
 
 ```
-aaa new-model                                           ← AAA'yı etkinleştir
-radius-server host 172.16.4.138 key GaziRadius26       ← RADIUS sunucusu ve ortak gizli anahtar
-aaa authentication login default group radius local    ← önce RADIUS'a sor; sunucuya ulaşılamazsa yerel kullanıcıya düş
+aaa new-model
+<RADIUS sunucusu: 172.16.4.138, ortak anahtar GaziRadius26>
+aaa authentication login default group radius local   ← önce RADIUS'a sor; sunucuya ulaşılamazsa yerel kullanıcıya düş
 ```
 
 `local` yedeği önemlidir: RADIUS sunucusu çökerse yöneticiler cihazlara kilitlenmez.
 
-### Kapsam
+### Yapılanlar
 
-AAA bu projede **Beşevler'deki 7 switch'e** uygulanır. Bu cihazların sunucuya giden paketlerinin kaynak adresi sabit ve öngörülebilir olduğu için RADIUS istemcisi olarak tanımlamaları kolaydır. Aynı yapı diğer cihazlara da genişletilebilir (her biri AAA-SRV'ye istemci olarak eklenir).
+**1) AAA-SRV (RADIUS sunucusu) — tamamlandı.** *Services → AAA*: Service **On**, Radius Port **1645**.
 
-### AAA-SRV yapılandırması (GUI)
+| Client Name | Client IP | Secret | Neden bu IP? |
+|---|---|---|---|
+| BSV-DSW1 | 172.16.4.130 | GaziRadius26 | Sunucuya VLAN 60 arayüzünden ulaşır |
+| BSV-DSW2 | 172.16.4.131 | GaziRadius26 | 〃 |
+| BSV-ASW1 … ASW4 | 172.16.4.164 – .167 | GaziRadius26 | Yönetim (VLAN 99) adresleri |
+| BSV-DC-SW | 172.16.4.168 | GaziRadius26 | 〃 |
 
-**AAA-SRV → Services → AAA** → **Service: On**.
+Kullanıcı: `netadmin` / `NetAdmin26`.
 
-**Network Configuration** — her satır: *Client Name*, *Client IP*, *Secret* `GaziRadius26`, *ServerType* **Radius** → **Add**.
+**2) Ağ cihazları — Packet Tracer sınırlamalarıyla karşılaşıldı.**
 
-| Client Name | Client IP | Neden bu IP? |
-|---|---|---|
-| BSV-DSW1 | 172.16.4.130 | Sunucuya VLAN 60 arayüzünden ulaşır |
-| BSV-DSW2 | 172.16.4.131 | Sunucuya VLAN 60 arayüzünden ulaşır |
-| BSV-ASW1 | 172.16.4.164 | Yönetim (VLAN 99) adresi |
-| BSV-ASW2 | 172.16.4.165 | 〃 |
-| BSV-ASW3 | 172.16.4.166 | 〃 |
-| BSV-ASW4 | 172.16.4.167 | 〃 |
-| BSV-DC-SW | 172.16.4.168 | 〃 |
-
-**User Setup** — *Username* `netadmin`, *Password* `NetAdmin26` → **Add**.
-
-### Cihazlar
-
-`4-aaa/besevler-switchleri.txt` → 7 Beşevler switch'ine.
-
-### Test
-
-| Test | Beklenen |
+| Cihaz / Komut | Packet Tracer'ın tepkisi |
 |---|---|
-| ADMIN-PC → `ssh -l netadmin 172.16.4.166`, parola `NetAdmin26` | ✅ Giriş — kullanıcı **RADIUS sunucusunda** tanımlı, switch'te değil |
-| ADMIN-PC → `ssh -l admin 172.16.4.166` | ❌ **Reddedilir.** RADIUS sunucusu çalışırken yerel kullanıcıya düşülmez; tek yetkili kaynak sunucudur |
-| AAA-SRV → AAA **Service: Off**, sonra `ssh -l admin 172.16.4.166` | ✅ Sunucuya ulaşılamayınca **yerel yedek** devreye girer (birkaç saniyelik bekleme normal) |
-| AAA-SRV → AAA **Service: On** (geri aç) | — |
+| **2960** (IOS 12.2): `aaa new-model`, `radius-server host …` | `% Invalid input` — AAA komutları bu IOS sürümünde **hiç yok** |
+| **3650** (IOS-XE 16.3): `aaa new-model`, `aaa authentication login …` | ✅ Kabul edildi |
+| **3650**: `radius-server host 172.16.4.138 key …` (eski yazım) | `% Invalid input` — IOS-XE'de bu yazım kaldırılmış; yerine `radius server <ad>` bloğu kullanılıyor |
+| **3650**: `radius server GAZI-RADIUS` → `address ipv4 172.16.4.138 auth-port 1645 acct-port 1646` | `acct-port` kısmı reddedildi; `auth-port 1645` ile kabul edildi |
+| **3650**: RADIUS ile giriş (`ssh -l netadmin 172.16.4.162`) | ❌ Başarısız. Switch RADIUS'tan cevap alamayıp yerel kullanıcıya düştü (`admin` çalıştı, `netadmin` çalışmadı) |
 
-> **Dikkat:** Bu 7 switch'e konsoldan girerken de artık `netadmin` / `NetAdmin26` kullanılır (`aaa authentication login default` konsolu da kapsar). `enable` parolası değişmez: `GaziEnable26`.
+**Teşhis:** Sunucudaki istemci kaydı (IP 172.16.4.130, anahtar, port 1645, kullanıcı), switch'teki yapılandırma ve switch → sunucu erişimi (ping) doğrulandı. Davranış (*RADIUS cevap vermiyor → yerel yedeğe düşülüyor*) Packet Tracer'ın bu cihazlardaki RADIUS desteğinin eksik olmasıyla tutarlıdır.
+
+**3) Son durum.** BSV-DSW1'de AAA çerçevesi açık bırakıldı, kimlik doğrulama **yerel kullanıcı veritabanına** yönlendirildi (`BSV-DSW1-uygulanan.txt`):
+
+```
+aaa new-model
+aaa authentication login default local
+```
+
+Gerçek bir ağda merkezi kimlik doğrulamaya geçmek için yalnızca RADIUS sunucusunu tanımlayıp `local` yerine `group radius local` yazmak yeterlidir. Gerçek cihazlar için doğru yapılandırma `gercek-ag-icin-radius-ornegi.txt` dosyasında verilmiştir.
+
+**Çıkarılan ders:** Simülasyon araçları gerçek cihazların bütün özelliklerini desteklemez. Bir özellik çalışmadığında yapılandırma, erişim ve sunucu tarafı tek tek doğrulanmalı; sorunun yapılandırmada mı yoksa araçta mı olduğu bu şekilde ayırt edilmelidir.
 
 ---
 
@@ -250,8 +249,8 @@ AAA bu projede **Beşevler'deki 7 switch'e** uygulanır. Bu cihazların sunucuya
 
 | Amaç | Kullanıcı | Parola |
 |---|---|---|
-| Beşevler'deki 7 switch (RADIUS) | `netadmin` | `NetAdmin26` |
-| Diğer cihazlar ve RADIUS çalışmadığında | `admin` | `GaziAdmin26` |
+| RADIUS sunucusundaki kullanıcı (AAA-SRV) | `netadmin` | `NetAdmin26` |
+| Bütün ağ cihazları (yerel) | `admin` | `GaziAdmin26` |
 | enable | — | `GaziEnable26` |
 | RADIUS ortak anahtarı | — | `GaziRadius26` |
 
@@ -262,7 +261,7 @@ AAA bu projede **Beşevler'deki 7 switch'e** uygulanır. Bu cihazların sunucuya
 - [ ] **Bölüm 1:** 4 cihazda ACL'ler uygulandı; öğrenci → idari/yönetim ❌, öğrenci → web/internet ✅
 - [ ] **Bölüm 2:** 17 cihazda VTY ACL; ADMIN-PC'den SSH ✅, başka PC'den ❌
 - [ ] **Bölüm 3:** 10 erişim switch'inde port security ve DHCP snooping; DHCP yenileme ✅; ihlal testi yapıldı ve port kurtarıldı
-- [ ] **Bölüm 4:** AAA-SRV'de 7 istemci + `netadmin`; RADIUS girişi ✅, yerel yedek testi ✅
+- [ ] **Bölüm 4:** AAA-SRV'de 7 istemci + `netadmin`; cihaz tarafındaki Packet Tracer sınırlamaları belgelendi; BSV-DSW1'de `aaa new-model` + yerel kimlik doğrulama
 - [ ] Packet Tracer kaydedildi, commit atıldı
 
 ---

@@ -1,0 +1,7 @@
+enable
+configure terminal
+aaa new-model
+aaa authentication login default local
+end
+copy running-config startup-config
+

@@ -1,0 +1,16 @@
+! Bu dosya Packet Tracer'da CALISMAZ; gercek bir agda RADIUS ile merkezi kimlik dogrulama icin referanstir.
+!
+! --- IOS 15 (or. Catalyst 2960, ISR G2) ---
+aaa new-model
+radius-server host 172.16.4.138 auth-port 1645 acct-port 1646 key GaziRadius26
+aaa authentication login default group radius local
+!
+! --- IOS-XE (or. Catalyst 3650, ISR 4000) ---
+aaa new-model
+radius server GAZI-RADIUS
+ address ipv4 172.16.4.138 auth-port 1645 acct-port 1646
+ key GaziRadius26
+ exit
+aaa authentication login default group radius local
+! Isteklerin her zaman ayni adresten cikmasi icin (sunucuda tek istemci kaydi yeterli olur):
+ip radius source-interface Loopback0
